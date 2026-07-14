@@ -22,11 +22,12 @@ header{
   position:sticky;
   top:20px;
   margin:20px auto 0;
-  width:min(920px, 92vw);
+  width:min(960px, 92vw);
   z-index:100;
-  display:flex;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
   align-items:center;
-  justify-content:space-between;
+  gap:18px;
   padding:14px 26px;
   border-radius:999px;
   background:rgba(12,10,16,0.72);
@@ -34,14 +35,32 @@ header{
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:0.5px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:0.5px;white-space:nowrap;}
 .brand .dot{
   width:9px;height:9px;border-radius:50%;
   background: radial-gradient(circle at 35% 30%, #fff6da, var(--gold) 55%, var(--gold-dim) 100%);
   box-shadow:0 0 12px 2px rgba(244,212,122,0.55);
 }
-nav a{font-size:14px;color:var(--text-dim);margin-left:10px;}
+nav{display:flex;gap:26px;justify-content:center;white-space:nowrap;}
+nav a{font-size:14px;color:var(--text-dim);}
 nav a:hover{color:var(--gold);}
+.nav-cta{
+  font-size:13px;
+  padding:8px 18px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+  color:#1b1120 !important;
+  font-weight:600;
+  white-space:nowrap;
+  justify-self:end;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(244,212,122,0.35);text-decoration:none;}
+
+@media (max-width:760px){
+  nav{display:none;}
+  header{grid-template-columns:auto auto;padding:12px 18px;}
+}
 
 main{
   max-width:760px;

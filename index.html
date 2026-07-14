@@ -46,11 +46,12 @@
     top:20px;
     left:50%;
     transform:translateX(-50%);
-    width:min(920px, 92vw);
+    width:min(960px, 92vw);
     z-index:100;
-    display:flex;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
     align-items:center;
-    justify-content:space-between;
+    gap:18px;
     padding:14px 26px;
     border-radius:999px;
     background:rgba(20,16,25,0.45);
@@ -61,7 +62,7 @@
   }
   header.scrolled{
     top:12px;
-    width:min(760px, 90vw);
+    width:min(800px, 90vw);
     padding:10px 22px;
     background:rgba(12,10,16,0.72);
     border-color:rgba(244,212,122,0.22);
@@ -74,13 +75,21 @@
     font-weight:700;
     font-size:15px;
     letter-spacing:0.5px;
+    white-space:nowrap;
   }
   .brand .dot{
     width:9px;height:9px;border-radius:50%;
     background: radial-gradient(circle at 35% 30%, #fff6da, var(--gold) 55%, var(--gold-dim) 100%);
     box-shadow:0 0 12px 2px rgba(244,212,122,0.55);
   }
-  nav{display:flex;gap:28px;font-size:14px;color:var(--text-dim);}
+  nav{
+    display:flex;
+    gap:26px;
+    font-size:14px;
+    color:var(--text-dim);
+    justify-content:center;
+    white-space:nowrap;
+  }
   nav a{transition:color 0.25s ease;position:relative;}
   nav a:hover{color:var(--gold);}
   .nav-cta{
@@ -91,12 +100,14 @@
     color:#1b1120;
     font-weight:600;
     transition:transform 0.25s ease, box-shadow 0.25s ease;
+    white-space:nowrap;
+    justify-self:end;
   }
   .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(244,212,122,0.35);}
 
-  @media (max-width:640px){
-    nav a:not(.nav-cta){display:none;}
-    header{padding:12px 18px;}
+  @media (max-width:760px){
+    nav{display:none;}
+    header{grid-template-columns:auto auto;padding:12px 18px;}
   }
 
   /* ---------- Hero ---------- */
@@ -451,8 +462,10 @@
   <nav>
     <a href="#projects">Projects</a>
     <a href="#about">Studio</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
   </nav>
+  <a href="#contact" class="nav-cta">Contact</a>
 </header>
 
 <div id="top"></div>
