@@ -1,94 +1,191 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutzerklärung — Wagenlight Games</title>
-<link rel="stylesheet" href="legal-shared.css">
+<meta name="description" content="Datenschutzerklärung nach DSGVO für die Website von Wagenlight Games.">
+<meta property="og:title" content="Datenschutzerklärung — Wagenlight Games">
+<meta property="og:description" content="Datenschutzerklärung nach DSGVO für die Website von Wagenlight Games.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/project-sultans.jpg">
+<link rel="stylesheet" href="ds-styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-bg:#0b0a0d;
+    --color-surface:#121016;
+    --color-text:#f4f1ea;
+    --color-accent:#f4d47a;
+    --color-accent-600:#d9b85e;
+    --color-accent-700:#b8974a;
+    --color-divider:rgba(244,212,122,0.26);
+  }
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--color-bg);color:var(--color-text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  a{color:var(--color-accent);text-decoration:none;}
+  a:hover{color:#fff3cf;}
+
+  html[data-lang="en"] .lang-de{display:none !important;}
+  html[data-lang="de"] .lang-en{display:none !important;}
+  .langbtn{background:transparent;color:rgba(244,241,234,0.62);}
+  html[data-lang="de"] .langbtn[data-setlang="de"],
+  html[data-lang="en"] .langbtn[data-setlang="en"]{background:var(--color-accent);color:#1b1509;}
+  :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;}
+</style>
+<script>
+(function(){
+  var r=document.documentElement;
+  var saved=localStorage.getItem('wl-lang');
+  r.setAttribute('data-lang', saved==='en'?'en':'de');
+  r.setAttribute('lang', r.getAttribute('data-lang'));
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-setlang]'); if(!b) return;
+    var l=b.getAttribute('data-setlang');
+    localStorage.setItem('wl-lang',l);
+    r.setAttribute('data-lang',l); r.setAttribute('lang',l);
+  });
+})();
+</script>
 </head>
 <body>
+<div style="font-family:var(--font-body);font-size:16px;line-height:1.6;background:var(--color-bg);min-height:100vh">
 
-<header>
-  <a href="index.html" class="brand"><span class="dot"></span> WAGENLIGHT GAMES</a>
-  <nav>
-    <a href="index.html#projects">Projects</a>
-    <a href="index.html#about">Studio</a>
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-  </nav>
-  <a href="index.html#contact" class="nav-cta">Contact</a>
-</header>
-
-<main>
-  <h1>Datenschutzerklärung</h1>
-  <p class="updated">Stand: Juli 2026</p>
-
-  <h2>1. Verantwortlicher</h2>
-  <div class="card">
-    <p><strong>Niclas Wagener</strong><br>
-    Blumenstraße 2<br>
-    24937 Flensburg<br>
-    Deutschland<br>
-    E-Mail: <a href="mailto:niclaswgr.games@gmail.com">niclaswgr.games@gmail.com</a></p>
+  <div style="position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(11,10,13,0.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--color-divider)">
+    <div style="max-width:1240px;margin:0 auto;padding:9px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:62px">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px;color:var(--color-text);font-family:var(--font-heading);font-weight:600;letter-spacing:0.16em;text-transform:uppercase;font-size:15px;white-space:nowrap">
+        <span style="width:8px;height:8px;background:var(--color-accent);display:block"></span>Wagenlight Games
+      </a>
+      <nav style="display:flex;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0;gap:6px 18px;font-family:var(--font-heading);font-size:15px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(244,241,234,0.62)">
+        <a href="index.html#project" style="color:inherit">Projekt</a>
+        <a href="index.html#studio" style="color:inherit">Studio</a>
+        <a href="impressum.html" style="color:inherit">Impressum</a>
+        <a href="datenschutz.html" style="color:var(--color-accent)">Datenschutz</a>
+      </nav>
+    </div>
   </div>
 
-  <h2>2. Hosting</h2>
-  <p>Diese Website wird über <strong>GitHub Pages</strong> gehostet, einen Dienst der GitHub Inc. (bzw. GitHub B.V. für Nutzer im EWR), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf dieser Website verarbeitet GitHub automatisch technische Daten (siehe Punkt 3), um die Seite ausliefern zu können. Weitere Informationen finden Sie in der <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+  <main style="max-width:1240px;margin:0 auto;padding:156px 24px 80px">
+    <div style="display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--color-divider);padding-bottom:16px;flex-wrap:wrap">
+      <span style="font-family:var(--font-heading);font-size:13px;letter-spacing:0.2em;color:var(--color-accent)">DSGVO</span>
+      <h1 style="font-size:clamp(34px,6vw,74px);text-transform:uppercase;letter-spacing:-0.02em;margin:0;line-height:0.92">Datenschutz&shy;erklärung</h1>
+      <div style="flex:1"></div>
+      <span style="font-family:var(--font-heading);font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(244,241,234,0.5);white-space:nowrap">Stand: Juli 2026</span>
+    </div>
 
-  <h2>3. Server-Logfiles</h2>
-  <p>Beim Besuch dieser Website werden durch die Hosting-Infrastruktur automatisch Informationen in sogenannten Server-Logfiles erfasst, die Ihr Browser übermittelt. Dies sind insbesondere:</p>
-  <ul>
-    <li>IP-Adresse (gekürzt/anonymisiert, sofern vom Hoster unterstützt)</li>
-    <li>Datum und Uhrzeit der Anfrage</li>
-    <li>Aufgerufene Seite / Datei</li>
-    <li>Referrer-URL</li>
-    <li>Verwendeter Browser und Betriebssystem</li>
-  </ul>
-  <p>Diese Daten werden nicht mit anderen Datenquellen zusammengeführt und dienen ausschließlich der technisch fehlerfreien Bereitstellung der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung der Website).</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:44px;margin-top:48px;align-items:start">
 
-  <h2>4. Cookies und Tracking</h2>
-  <p>Diese Website selbst setzt <strong>keine eigenen Cookies</strong> und verwendet keine Analyse- oder Trackingdienste (z. B. Google Analytics). Es findet keine Erstellung von Nutzerprofilen statt.</p>
+      <aside class="blueprint" style="border-color:var(--color-divider);padding:26px 24px;position:sticky;top:96px">
+        <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,241,234,0.5)">01 · Verantwortlicher</div>
+        <p style="font-family:var(--font-heading);font-size:26px;line-height:1.25;margin:12px 0 0">
+          Niclas Wagener<br>
+          <span style="font-family:var(--font-body);font-size:16px;color:rgba(244,241,234,0.72);line-height:1.6;display:block;margin-top:8px">Blumenstraße 2<br>24937 Flensburg<br>Deutschland</span>
+        </p>
+        <a href="mailto:niclaswgr.games@gmail.com" style="font-family:var(--font-heading);font-size:19px;display:block;margin-top:12px">niclaswgr.games@gmail.com</a>
+        <div style="border-top:1px solid var(--color-divider);margin-top:20px;padding-top:16px">
+          <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,241,234,0.5)">08 · Aufsichtsbehörde</div>
+          <p style="color:rgba(244,241,234,0.72);margin:8px 0 0;font-size:15px"><strong style="color:var(--color-text);font-weight:600">Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein (ULD)</strong><br>Holstenstraße 98, 24103 Kiel<br><a href="https://www.datenschutzzentrum.de" target="_blank" rel="noopener">datenschutzzentrum.de</a></p>
+        </div>
+        <div style="border-top:1px solid var(--color-divider);margin-top:20px;padding-top:16px">
+          <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,241,234,0.5)">09 · Verschlüsselung</div>
+          <p style="color:rgba(244,241,234,0.72);margin:8px 0 0;font-size:15px">Diese Seite nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung (erkennbar am „https://“ in der Adresszeile), bereitgestellt über GitHub Pages.</p>
+        </div>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      </aside>
 
-  <h2>5. Kontaktaufnahme per E-Mail</h2>
-  <p>Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben (E-Mail-Adresse, ggf. Name und Nachrichteninhalt) zur Bearbeitung Ihrer Anfrage sowie für den Fall von Anschlussfragen gespeichert. Rechtsgrundlage hierfür ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben und gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <div style="max-width:70ch">
+        <section style="border-top:1px solid var(--color-divider);padding-top:22px">
+          <h2 style="font-size:26px;text-transform:uppercase;margin:0 0 10px"><span style="color:var(--color-accent);font-size:15px;letter-spacing:0.2em;vertical-align:middle;margin-right:10px">02</span>Hosting</h2>
+          <p style="color:rgba(244,241,234,0.75);margin:0">Diese Website wird über <strong style="color:var(--color-text);font-weight:600">GitHub Pages</strong> gehostet, einen Dienst der GitHub Inc. (bzw. GitHub B.V. für Nutzer im EWR), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf dieser Website verarbeitet GitHub automatisch technische Daten (siehe Punkt 03), um die Seite ausliefern zu können. Weitere Informationen finden Sie in der <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+        </section>
 
-  <h2>6. Externe Links</h2>
-  <p>Diese Website enthält Links zu externen Angeboten, insbesondere zu <strong>Steam</strong> (Valve Corporation). Nach Verlassen unserer Seite gelten die Datenschutzbestimmungen des jeweiligen externen Anbieters, auf die wir keinen Einfluss haben.</p>
+        <section style="border-top:1px solid var(--color-divider);padding-top:22px;margin-top:34px">
+          <h2 style="font-size:26px;text-transform:uppercase;margin:0 0 10px"><span style="color:var(--color-accent);font-size:15px;letter-spacing:0.2em;vertical-align:middle;margin-right:10px">03</span>Server-Logfiles</h2>
+          <p style="color:rgba(244,241,234,0.75);margin:0 0 14px">Beim Besuch dieser Website werden durch die Hosting-Infrastruktur automatisch Informationen in sogenannten Server-Logfiles erfasst, die Ihr Browser übermittelt. Dies sind insbesondere:</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider);margin-bottom:14px">
+            <div style="background:var(--color-bg);padding:12px 14px;font-size:15px;color:rgba(244,241,234,0.8)">IP-Adresse (gekürzt/anonymisiert, sofern vom Hoster unterstützt)</div>
+            <div style="background:var(--color-bg);padding:12px 14px;font-size:15px;color:rgba(244,241,234,0.8)">Datum und Uhrzeit der Anfrage</div>
+            <div style="background:var(--color-bg);padding:12px 14px;font-size:15px;color:rgba(244,241,234,0.8)">Aufgerufene Seite / Datei</div>
+            <div style="background:var(--color-bg);padding:12px 14px;font-size:15px;color:rgba(244,241,234,0.8)">Referrer-URL</div>
+            <div style="background:var(--color-bg);padding:12px 14px;font-size:15px;color:rgba(244,241,234,0.8)">Verwendeter Browser und Betriebssystem</div>
+          </div>
+          <p style="color:rgba(244,241,234,0.75);margin:0">Diese Daten werden nicht mit anderen Datenquellen zusammengeführt und dienen ausschließlich der technisch fehlerfreien Bereitstellung der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und funktionsfähigen Bereitstellung der Website).</p>
+        </section>
 
-  <h2>7. Ihre Rechte</h2>
-  <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
-  <ul>
-    <li>Auskunft über Ihre gespeicherten personenbezogenen Daten (Art. 15 DSGVO)</li>
-    <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
-    <li>Löschung Ihrer Daten (Art. 17 DSGVO)</li>
-    <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-    <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
-    <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
-  </ul>
-  <p>Wenden Sie sich dazu einfach per E-Mail an die oben genannte Kontaktadresse.</p>
+        <section style="border-top:1px solid var(--color-divider);padding-top:22px;margin-top:34px">
+          <h2 style="font-size:26px;text-transform:uppercase;margin:0 0 10px"><span style="color:var(--color-accent);font-size:15px;letter-spacing:0.2em;vertical-align:middle;margin-right:10px">04</span>Cookies und Tracking</h2>
+          <p style="color:rgba(244,241,234,0.75);margin:0">Diese Website selbst setzt <strong style="color:var(--color-text);font-weight:600">keine eigenen Cookies</strong> und verwendet keine Analyse- oder Trackingdienste (z. B. Google Analytics). Es findet keine Erstellung von Nutzerprofilen statt.</p>
+        </section>
 
-  <h2>8. Beschwerderecht bei einer Aufsichtsbehörde</h2>
-  <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren. Zuständig ist:</p>
-  <div class="card">
-    <p><strong>Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein (ULD)</strong><br>
-    Holstenstraße 98, 24103 Kiel<br>
-    <a href="https://www.datenschutzzentrum.de" target="_blank" rel="noopener">datenschutzzentrum.de</a></p>
-  </div>
+        <section style="border-top:1px solid var(--color-divider);padding-top:22px;margin-top:34px">
+          <h2 style="font-size:26px;text-transform:uppercase;margin:0 0 10px"><span style="color:var(--color-accent);font-size:15px;letter-spacing:0.2em;vertical-align:middle;margin-right:10px">05</span>Kontaktaufnahme per E-Mail</h2>
+          <p style="color:rgba(244,241,234,0.75);margin:0">Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben (E-Mail-Adresse, ggf. Name und Nachrichteninhalt) zur Bearbeitung Ihrer Anfrage sowie für den Fall von Anschlussfragen gespeichert. Rechtsgrundlage hierfür ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Diese Daten werden nicht ohne Ihre Einwilligung weitergegeben und gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+        </section>
 
-  <h2>9. SSL-/TLS-Verschlüsselung</h2>
-  <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung (erkennbar am „https://" in der Adresszeile Ihres Browsers), bereitgestellt über GitHub Pages.</p>
-</main>
+        <section style="border-top:1px solid var(--color-divider);padding-top:22px;margin-top:34px">
+          <h2 style="font-size:26px;text-transform:uppercase;margin:0 0 10px"><span style="color:var(--color-accent);font-size:15px;letter-spacing:0.2em;vertical-align:middle;margin-right:10px">06</span>Externe Links</h2>
+          <p style="color:rgba(244,241,234,0.75);margin:0">Diese Website enthält Links zu externen Angeboten, insbesondere zu <strong style="color:var(--color-text);font-weight:600">Steam</strong> (Valve Corporation). Nach Verlassen unserer Seite gelten die Datenschutzbestimmungen des jeweiligen externen Anbieters, auf die wir keinen Einfluss haben.</p>
+        </section>
 
-<footer>
-  <div class="foot-brand">WAGENLIGHT GAMES</div>
-  <div>Fragen, Presseanfragen oder einfach Hallo sagen: <a href="mailto:niclaswgr.games@gmail.com">niclaswgr.games@gmail.com</a></div>
-  <div class="foot-links">
-    <a href="index.html">Startseite</a>·
-    <a href="impressum.html">Impressum</a>·
-    <a href="datenschutz.html">Datenschutz</a>
-  </div>
-  <div class="foot-note">© 2026 Wagenlight Games. Alle Rechte vorbehalten.</div>
-</footer>
+        <section style="border-top:1px solid var(--color-divider);padding-top:22px;margin-top:34px">
+          <h2 style="font-size:26px;text-transform:uppercase;margin:0 0 10px"><span style="color:var(--color-accent);font-size:15px;letter-spacing:0.2em;vertical-align:middle;margin-right:10px">07</span>Ihre Rechte</h2>
+          <p style="color:rgba(244,241,234,0.75);margin:0 0 14px">Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf:</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider)">
+            <div style="background:var(--color-bg);padding:14px">
+              <div style="font-family:var(--font-heading);font-size:18px">Auskunft</div>
+              <div style="font-size:13px;color:rgba(244,241,234,0.55);letter-spacing:0.06em">Art. 15 DSGVO</div>
+            </div>
+            <div style="background:var(--color-bg);padding:14px">
+              <div style="font-family:var(--font-heading);font-size:18px">Berichtigung</div>
+              <div style="font-size:13px;color:rgba(244,241,234,0.55);letter-spacing:0.06em">Art. 16 DSGVO</div>
+            </div>
+            <div style="background:var(--color-bg);padding:14px">
+              <div style="font-family:var(--font-heading);font-size:18px">Löschung</div>
+              <div style="font-size:13px;color:rgba(244,241,234,0.55);letter-spacing:0.06em">Art. 17 DSGVO</div>
+            </div>
+            <div style="background:var(--color-bg);padding:14px">
+              <div style="font-family:var(--font-heading);font-size:18px">Einschränkung</div>
+              <div style="font-size:13px;color:rgba(244,241,234,0.55);letter-spacing:0.06em">Art. 18 DSGVO</div>
+            </div>
+            <div style="background:var(--color-bg);padding:14px">
+              <div style="font-family:var(--font-heading);font-size:18px">Datenübertragbarkeit</div>
+              <div style="font-size:13px;color:rgba(244,241,234,0.55);letter-spacing:0.06em">Art. 20 DSGVO</div>
+            </div>
+            <div style="background:var(--color-bg);padding:14px">
+              <div style="font-family:var(--font-heading);font-size:18px">Widerspruch</div>
+              <div style="font-size:13px;color:rgba(244,241,234,0.55);letter-spacing:0.06em">Art. 21 DSGVO</div>
+            </div>
+          </div>
+          <p style="color:rgba(244,241,234,0.75);margin:14px 0 0">Wenden Sie sich dazu einfach per E-Mail an die oben genannte Kontaktadresse. Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren (zuständige Stelle nebenstehend).</p>
+        </section>
+      </div>
+    </div>
+  </main>
 
+  <footer style="max-width:1240px;margin:0 auto;padding:0 24px 70px">
+    <div style="border-top:1px solid var(--color-divider);padding-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;align-items:start">
+      <div>
+        <div style="font-family:var(--font-heading);font-size:15px;letter-spacing:0.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px">
+          <span style="width:8px;height:8px;background:var(--color-accent);display:block"></span>Wagenlight Games
+        </div>
+        <p style="color:rgba(244,241,234,0.55);margin:12px 0 0;font-size:14px">© 2026 Wagenlight Games. Alle Rechte vorbehalten.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,241,234,0.5)">Kontakt</div>
+        <a href="mailto:niclaswgr.games@gmail.com" style="font-family:var(--font-heading);font-size:19px;display:block;margin-top:10px">niclaswgr.games@gmail.com</a>
+      </div>
+      <div>
+        <div style="font-family:var(--font-heading);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(244,241,234,0.5)">Seiten</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;font-family:var(--font-heading);font-size:17px">
+          <a href="index.html">Startseite</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
 </body>
 </html>
